@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <meta name="description" content="Maryland onboarding state flow — requirement structure across stages." />
+  <title>Maryland · State flows · ESHYFT Onboarding Admin</title>
+
+  <link rel="icon" href="assets/img/logo-icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="app">
+    <!-- ============ Sidebar ============ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <div class="sidebar__brand-title">ESHYFT Onboarding Admin</div>
+        <div class="sidebar__brand-sub">Onboarding system</div>
+      </div>
+      <div class="sidebar__divider"></div>
+
+      <nav class="sidebar__nav" aria-label="Applicants">
+        <div class="sidebar__group-label">Applicants</div>
+        <a class="nav-item" href="#" onclick="return false;">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+          <span class="nav-item__label">Review queue</span>
+          <span class="nav-badge">3</span>
+        </a>
+        <a class="nav-item" href="#" onclick="return false;">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span class="nav-item__label">Applicants</span>
+        </a>
+      </nav>
+
+      <nav class="sidebar__nav" aria-label="Configuration">
+        <div class="sidebar__group-label">Configuration</div>
+        <a class="nav-item" href="state-flows.html" aria-current="page">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>
+          <span class="nav-item__label">State flows</span>
+        </a>
+      </nav>
+
+      <div class="sidebar__spacer"></div>
+      <div class="sidebar__user">
+        <span class="avatar" aria-hidden="true">JD</span>
+        <span class="user__meta">
+          <span class="user__name">John Doe</span>
+          <span class="user__role">Super admin</span>
+        </span>
+      </div>
+    </aside>
+
+    <!-- ============ Main ============ -->
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <span class="topbar__title">Maryland</span>
+      </header>
+
+      <main class="content" id="main">
+        <p style="margin-bottom:var(--s-4);">
+          <a class="btn btn--text" href="state-flows.html" style="padding-left:0;">
+            <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+            Back to state flows
+          </a>
+        </p>
+
+        <article class="flow-detail">
+          <div class="flow-card">
+            <!-- Header -->
+            <header class="flow-head">
+              <div class="flow-head__title">
+                <h1>Maryland</h1>
+                <span class="badge badge--active">
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  Active
+                </span>
+              </div>
+              <div class="flow-meta">
+                <span><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Edited just now by Olga G.</span>
+                <span><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> 345 nurses in flow</span>
+              </div>
+              <div class="flow-licenses">
+                <span class="lic lic--solid lic--cna">CNA-I</span>
+                <span class="lic lic--solid lic--lpn">LPN</span>
+                <span class="lic lic--solid lic--rn">RN</span>
+                <button class="icon-btn icon-btn--sm" id="edit-licenses" aria-label="Edit licences">
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                </button>
+              </div>
+            </header>
+
+            <!-- Body -->
+            <div class="flow-body">
+              <div class="stage-divider">INITIAL (complete in order)</div>
+
+              <!-- Stage: Personal information -->
+              <section class="stage" data-stage>
+                <h2 class="visually-hidden">Personal information</h2>
+                <button class="stage__header" aria-expanded="false" aria-controls="panel-personal">
+                  <span class="stage__title-wrap">
+                    <span class="stage__title">
+                      Personal information
+                      <span class="badge badge--initial">
+                        <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                        Initial
+                      </span>
+                    </span>
+                    <span class="stage__desc">Drives identity verification.</span>
+                  </span>
+                  <span class="badge badge--soft stage__count">4 requirements</span>
+                  <svg class="icon stage__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="stage__panel" id="panel-personal" hidden>
+                  <div class="stage__panel-inner">
+                    <ul class="stage__list">
+                      <li class="req">
+                        <span class="req__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></span>
+                        <span class="req__body"><span class="req__title">Work authorization</span><span class="req__code">P0_work_authorization</span></span>
+                        <span class="badge badge--rule req__rule"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>1 rule</span>
+                        <span class="req__kebab"></span>
+                      </li>
+                      <li class="req">
+                        <span class="req__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></span>
+                        <span class="req__body"><span class="req__title">ID type</span><span class="req__code">P0B_id_type</span></span>
+                        <span class="req__kebab"></span>
+                      </li>
+                      <li class="req">
+                        <span class="req__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+                        <span class="req__body"><span class="req__title">ID upload</span><span class="req__code">P1_upload_id</span></span>
+                        <span class="req__kebab"></span>
+                      </li>
+                      <li class="req">
+                        <span class="req__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+                        <span class="req__body"><span class="req__title">Gender</span><span class="req__code">P12_gender</span></span>
+                        <span class="req__kebab"></span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Stage: License -->
+              <section class="stage" data-stage>
+                <h2 class="visually-hidden">License</h2>
+                <button class="stage__header" aria-expanded="false" aria-controls="panel-license">
+                  <span class="stage__title-wrap">
+                    <span class="stage__title">
+                      License
+                      <span class="badge badge--initial">
+                        <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                        Initial
+                      </span>
+                    </span>
+                    <span class="stage__desc">License upload + AI extraction.</span>
+                  </span>
+                  <span class="badge badge--soft stage__count">2 requirements</span>
+                  <svg class="icon stage__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="stage__panel" id="panel-license" hidden>
+                  <div class="stage__panel-inner">
+                    <ul class="stage__list">
+                      <li class="req">
+                        <span class="req__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+                        <span class="req__body"><span class="req__title">License</span><span class="req__code">L1_license_upload</span></span>
+                        <span class="req__kebab"></span>
+                      </li>
+                      <li class="req">
+                        <span class="req__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+                        <span class="req__body"><span class="req__title">Proof of work</span><span class="req__code">L7_proof_of_work</span></span>
+                        <span class="badge badge--rule req__rule"><svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>1 rule</span>
+                        <span class="req__kebab"></span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </section>
+
+              <div class="stage-divider">PARALLEL</div>
+              <p class="stage-empty">No stages in this group yet.</p>
+              <div class="stage-divider">FINAL (complete in order)</div>
+              <p class="stage-empty">No stages in this group yet.</p>
+            </div>
+          </div>
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/state-flow.js" defer></script>
+</body>
+</html>

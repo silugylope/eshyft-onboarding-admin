@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <meta name="description" content="Manage onboarding requirement structures across the states." />
+  <title>State flows · ESHYFT Onboarding Admin</title>
+
+  <link rel="icon" href="assets/img/logo-icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="app">
+    <!-- ============ Sidebar ============ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <div class="sidebar__brand-title">ESHYFT Onboarding Admin</div>
+        <div class="sidebar__brand-sub">Onboarding system</div>
+      </div>
+      <div class="sidebar__divider"></div>
+
+      <nav class="sidebar__nav" aria-label="Applicants">
+        <div class="sidebar__group-label">Applicants</div>
+        <a class="nav-item" href="#" onclick="return false;">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+          <span class="nav-item__label">Review queue</span>
+          <span class="nav-badge">3</span>
+        </a>
+        <a class="nav-item" href="#" onclick="return false;">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span class="nav-item__label">Applicants</span>
+        </a>
+      </nav>
+
+      <nav class="sidebar__nav" aria-label="Configuration">
+        <div class="sidebar__group-label">Configuration</div>
+        <a class="nav-item" href="state-flows.html" aria-current="page">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>
+          <span class="nav-item__label">State flows</span>
+        </a>
+      </nav>
+
+      <div class="sidebar__spacer"></div>
+      <div class="sidebar__user">
+        <span class="avatar" aria-hidden="true">JD</span>
+        <span class="user__meta">
+          <span class="user__name">John Doe</span>
+          <span class="user__role">Super admin</span>
+        </span>
+      </div>
+    </aside>
+
+    <!-- ============ Main ============ -->
+    <div class="main">
+      <!-- Mobile topbar -->
+      <header class="topbar">
+        <button class="icon-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <span class="topbar__title">State flows</span>
+        <span class="topbar__spacer"></span>
+        <span class="avatar avatar--sm" aria-hidden="true">JD</span>
+      </header>
+
+      <main class="content" id="main">
+        <header class="content__header">
+          <h1 class="page-title">State flows</h1>
+          <p class="page-subtitle">Manage onboarding requirement structures across the states.</p>
+        </header>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+          <div class="field search">
+            <label class="visually-hidden" for="search">Search states</label>
+            <div class="field__control">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="search" placeholder="Search states" autocomplete="off" />
+            </div>
+          </div>
+
+          <!-- Status filter -->
+          <div class="dropdown" data-dropdown>
+            <button class="dropdown__trigger" id="status-trigger" aria-haspopup="menu" aria-expanded="false">
+              <svg class="icon dropdown__lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>
+              <span>Status: <span id="status-value">All statuses</span></span>
+              <svg class="icon icon--sm chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="menu" role="menu" aria-label="Filter by status" id="status-menu">
+              <button class="menu__item" role="menuitemradio" aria-checked="false" data-value="active">Active <svg class="icon icon--sm check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+              <button class="menu__item" role="menuitemradio" aria-checked="false" data-value="draft">Draft <svg class="icon icon--sm check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+              <button class="menu__item" role="menuitemradio" aria-checked="false" data-value="inactive">Inactive <svg class="icon icon--sm check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+              <button class="menu__item" role="menuitemradio" aria-checked="true" data-value="all">All statuses <svg class="icon icon--sm check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+            </div>
+          </div>
+
+          <!-- Sort -->
+          <div class="dropdown" data-dropdown>
+            <button class="dropdown__trigger" id="sort-trigger" aria-haspopup="menu" aria-expanded="false">
+              <svg class="icon dropdown__lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="M11 4h10"/><path d="M11 8h7"/><path d="M11 12h4"/></svg>
+              <span>Sort: <span id="sort-value">Last edited</span></span>
+              <svg class="icon icon--sm chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="menu menu--end" role="menu" aria-label="Sort by" id="sort-menu">
+              <button class="menu__item" role="menuitemradio" aria-checked="true" data-value="edited">Last edited <svg class="icon icon--sm check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+              <button class="menu__item" role="menuitemradio" aria-checked="false" data-value="az">Alphabetically: A-Z <svg class="icon icon--sm check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+              <button class="menu__item" role="menuitemradio" aria-checked="false" data-value="za">Alphabetically: Z-A <svg class="icon icon--sm check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+            </div>
+          </div>
+
+          <button class="btn btn--text" id="clear-all" hidden>Clear all</button>
+        </div>
+
+        <!-- Table -->
+        <div class="card">
+          <div class="table-wrap">
+            <table class="table" id="flows-table">
+              <caption class="visually-hidden">Onboarding state flows</caption>
+              <thead>
+                <tr>
+                  <th scope="col">State flow</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Licences</th>
+                  <th scope="col">Stages</th>
+                  <th scope="col">Requirements</th>
+                  <th scope="col">Active nurses</th>
+                  <th scope="col">In progress</th>
+                  <th scope="col">Last edited</th>
+                  <th scope="col" class="col-actions"><span class="visually-hidden">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="flow-rows"></tbody>
+            </table>
+          </div>
+          <div class="empty" id="empty-state" hidden>
+            <p class="empty__title">No state flows found</p>
+            <p>Try a different search term or clear the filters.</p>
+          </div>
+        </div>
+        <noscript><p class="page-subtitle">This dashboard requires JavaScript to display the state flows table.</p></noscript>
+      </main>
+    </div>
+  </div>
+
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/state-flows.js" defer></script>
+</body>
+</html>

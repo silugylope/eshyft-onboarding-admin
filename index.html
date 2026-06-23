@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <meta name="description" content="ESHYFT Onboarding Admin — sign in to manage onboarding credential requirements across states." />
+  <title>Sign in · ESHYFT Onboarding Admin</title>
+
+  <link rel="icon" href="assets/img/logo-icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <main class="auth">
+    <!-- Left: form -->
+    <section class="auth__panel" aria-labelledby="signin-heading">
+      <form class="auth__form" id="signin-form" novalidate>
+        <h1 id="signin-heading" class="visually-hidden">Sign in to ESHYFT Onboarding Admin</h1>
+
+        <span class="logo auth__logo" role="img" aria-label="ESHYFT">
+          <img class="logo__icon" src="assets/img/logo-icon.svg" alt="" />
+          <img class="logo__word" src="assets/img/logo-word.svg" alt="" />
+        </span>
+
+        <div class="auth__fields">
+          <!-- Email -->
+          <div class="field" id="field-email">
+            <label class="field__label" for="email">Email</label>
+            <div class="field__control">
+              <input type="email" id="email" name="email" autocomplete="username"
+                     placeholder="natalie.admin@gmail.com"
+                     aria-describedby="email-error" required />
+            </div>
+            <p class="field__error" id="email-error" role="alert">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span>Please enter a valid email address.</span>
+            </p>
+          </div>
+
+          <!-- Password -->
+          <div class="field" id="field-password">
+            <label class="field__label" for="password">Password</label>
+            <div class="field__control">
+              <input type="password" id="password" name="password" autocomplete="current-password"
+                     placeholder="Enter your password"
+                     aria-describedby="password-error" required />
+              <button type="button" class="icon-btn" id="toggle-password"
+                      aria-label="Show password" aria-pressed="false">
+                <svg class="icon" data-icon="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+              </button>
+            </div>
+            <p class="field__error" id="password-error" role="alert">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span>Please enter your password.</span>
+            </p>
+          </div>
+        </div>
+
+        <a class="btn btn--text auth__forgot" href="#" onclick="return false;">Forgot your password?</a>
+
+        <button type="submit" class="btn btn--primary btn--block">Sign in</button>
+      </form>
+
+      <footer class="auth__footer">
+        <p>Copyright © 2026 ESHYFT. All rights reserved.</p>
+        <nav class="auth__footer-links" aria-label="Legal">
+          <a href="#" onclick="return false;">Terms of Use</a>
+          <span class="auth__sep" aria-hidden="true"></span>
+          <a href="#" onclick="return false;">Privacy Policy</a>
+        </nav>
+      </footer>
+    </section>
+
+    <!-- Right: illustration -->
+    <aside class="auth__aside" aria-hidden="true">
+      <div class="illustration">
+        <img class="illu-folder-back-a" src="assets/img/illustration/folder-back-a.svg" alt="" />
+        <img class="illu-folder-back-b" src="assets/img/illustration/folder-back-b.svg" alt="" />
+        <img class="illu-origami-1" src="assets/img/illustration/origami-1.svg" alt="" />
+        <img class="illu-origami-2" src="assets/img/illustration/origami-2.svg" alt="" />
+        <img class="illu-blink" src="assets/img/illustration/blink.svg" alt="" />
+        <img class="illu-letter-3" src="assets/img/illustration/letter-3.svg" alt="" />
+        <img class="illu-letter-2" src="assets/img/illustration/letter-2.svg" alt="" />
+        <img class="illu-letter-1" src="assets/img/illustration/letter-1.svg" alt="" />
+        <img class="illu-folder-front" src="assets/img/illustration/folder-front.svg" alt="" />
+      </div>
+    </aside>
+  </main>
+
+  <script src="assets/js/signin.js" defer></script>
+</body>
+</html>
