@@ -604,6 +604,27 @@ ul { margin: 0; padding: 0; list-style: none; }
 .empty__title { font-size: 16px; font-weight: 600; color: var(--c-text-strong); margin-bottom: var(--s-1); }
 
 /* ============================================================
+   List page — fixed app shell: header + toolbar + table header
+   stay pinned, only the table BODY scrolls. (Desktop ≥1024px;
+   reverts to natural page scroll on smaller screens below.)
+   ============================================================ */
+.page-list .app { height: 100vh; height: 100dvh; overflow: hidden; }
+.page-list .main { height: 100%; min-height: 0; overflow: hidden; }
+.page-list .content { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.page-list .content__header { flex: none; }
+.page-list .toolbar { flex: none; }
+.page-list .card { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.page-list .table-wrap { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.page-list .table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--c-surface-bright);
+  border-bottom: none;
+  box-shadow: inset 0 -1px 0 var(--c-border-subtle);
+}
+
+/* ============================================================
    Builder / state flow detail
    ============================================================ */
 .flow-detail { max-width: 1180px; }
@@ -783,6 +804,14 @@ body.drawer-open .scrim { opacity: 1; visibility: visible; }
   body.drawer-open .sidebar { transform: none; }
 
   .content { padding: var(--s-5); }
+
+  /* Revert the list-page fixed shell to natural page scroll on mobile/tablet */
+  .page-list .app { height: auto; overflow: visible; }
+  .page-list .main { height: auto; overflow: visible; }
+  .page-list .content { display: block; overflow: visible; }
+  .page-list .card { display: block; }
+  .page-list .table-wrap { overflow-x: auto; overflow-y: visible; }
+  .page-list .table thead th { position: static; box-shadow: none; border-bottom: 1px solid var(--c-border-subtle); }
 }
 
 @media (max-width: 767px) {

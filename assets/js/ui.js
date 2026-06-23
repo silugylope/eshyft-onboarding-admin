@@ -37,7 +37,10 @@
   function closeAllMenus() {
     if (!openMenu) return;
     var trigger = openMenu.querySelector(".dropdown__trigger, [data-menu-trigger]");
-    openMenu.querySelector(".menu").classList.remove("is-open");
+    var menu = openMenu.querySelector(".menu");
+    menu.classList.remove("is-open");
+    // Undo any fixed-position overrides applied on open.
+    menu.style.position = menu.style.top = menu.style.right = menu.style.left = "";
     if (trigger) trigger.setAttribute("aria-expanded", "false");
     openMenu = null;
   }
@@ -49,12 +52,28 @@
     menu.classList.add("is-open");
     if (trigger) trigger.setAttribute("aria-expanded", "true");
     openMenu = dd;
+    // Menus inside a scroll container (the table body) would be clipped —
+    // pin them to the viewport with fixed positioning, aligned to the trigger.
+    if (trigger && dd.closest(".table-wrap")) {
+      var r = trigger.getBoundingClientRect();
+      menu.style.position = "fixed";
+      menu.style.top = (r.bottom + 4) + "px";
+      menu.style.right = (window.innerWidth - r.right) + "px";
+      menu.style.left = "auto";
+    }
     // Move focus into the menu so the arrow-key handler works and the
     // role=menu contract is honoured. Prefer the checked item.
     var target = menu.querySelector('.menu__item[aria-checked="true"]') ||
                  menu.querySelector('.menu__item:not([disabled])');
     if (target) target.focus();
   }
+
+  // A fixed-positioned menu would drift if the table scrolls or the window
+  // resizes — close it instead of letting it float out of place.
+  document.querySelectorAll(".table-wrap").forEach(function (w) {
+    w.addEventListener("scroll", function () { closeAllMenus(); }, { passive: true });
+  });
+  window.addEventListener("resize", function () { closeAllMenus(); });
 
   function focusItem(menu, idx) {
     var items = menu.querySelectorAll('.menu__item:not([disabled])');
