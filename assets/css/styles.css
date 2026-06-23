@@ -335,6 +335,14 @@ ul { margin: 0; padding: 0; list-style: none; }
   border-right: 1px solid var(--c-border-subtle);
   padding: var(--s-6) var(--s-4);
   gap: var(--s-2);
+  /* Pinned to the viewport: full height, stays put while the page scrolls,
+     user card sits at the bottom. Scrolls internally only if nav overflows. */
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
 }
 .sidebar__brand { padding: var(--s-2) var(--s-3) var(--s-4); }
 .sidebar__brand-title { font-size: 18px; line-height: 24px; font-weight: 600; color: var(--c-text-strong); }
@@ -764,11 +772,13 @@ body.drawer-open .scrim { opacity: 1; visibility: visible; }
   .sidebar {
     position: fixed;
     top: 0; left: 0; bottom: 0;
+    height: auto;            /* top/bottom define height on mobile */
     width: min(320px, 84vw);
     z-index: 40;
     transform: translateX(-100%);
     transition: transform .24s ease;
     box-shadow: var(--shadow-pop);
+    overflow-y: auto;
   }
   body.drawer-open .sidebar { transform: none; }
 
